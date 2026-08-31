@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليلك لاختصارات الروشتات الطبية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --primary-color: #0284c7;
+            --primary-hover: #0369a1;
+            --print-btn-color: #10b981;
+            --print-btn-hover: #059669;
+            --border-color: #e2e8f0;
+            --table-header-bg: #f1f5f9;
+            --table-hover: #f8fafc;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --badge-bg: #0f172a;
+            --badge-text: #38bdf8;
+        }
+
+        .dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-color: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --print-btn-color: #34d399;
+            --print-btn-hover: #10b981;
+            --border-color: #334155;
+            --table-header-bg: #0f172a;
+            --table-hover: #1e293b;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+            --badge-bg: #f8fafc;
+            --badge-text: #0284c7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* تنسيق نبذة الموقع واسم المطور */
+        .site-bio {
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .site-bio span {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .btn {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: white;
+        }
+
+        .theme-toggle {
+            background: var(--primary-color);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-hover);
+        }
+
+        .print-btn {
+            background: var(--print-btn-color);
+        }
+
+        .print-btn:hover {
+            background: var(--print-btn-hover);
+        }
+
+        .search-box {
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        tr:hover {
+            background-color: var(--table-hover);
+        }
+
+        .abbr-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .eng-text {
+            color: var(--primary-color);
+            font-weight: 600;
+            direction: ltr;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .latin {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.85rem;
+            }
+            h1 {
+                font-size: 1.2rem;
+            }
+            .abbr-badge {
+                font-size: 0.95rem;
+                padding: 4px 8px;
+            }
+        }
+
+        /* تنسيق خاص بالطباعة بحجم A5 تلقائياً */
+        @media print {
+            @page {
+                size: A5;
+                margin: 10mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                padding: 0;
+                font-size: 11pt;
+            }
+            header, .search-box, .header-actions {
+                display: none !important;
+            }
+            .site-bio {
+                border: none;
+                box-shadow: none;
+                padding: 5px 0;
+                margin-bottom: 10px;
+                font-size: 9pt;
+                color: #333 !important;
+            }
+            .table-container {
+                box-shadow: none;
+                border: none;
+            }
+            table {
+                width: 100%;
+                font-size: 10pt;
+            }
+            th, td {
+                padding: 6px 8px;
+                border-bottom: 1px solid #ccc;
+            }
+            th {
+                background-color: #eee !important;
+                color: #000 !important;
+            }
+            .abbr-badge {
+                background-color: #eee !important;
+                color: #000 !important;
+                box-shadow: none;
+                padding: 2px 6px;
+                font-size: 10pt;
+                border: 1px solid #bbb;
+            }
+            .eng-text {
+                color: #000 !important;
+            }
+            .latin {
+                color: #555 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>💊 دليل اختصارات الروشتات الطبية</h1>
+            <div class="header-actions">
+                <button class="btn print-btn" onclick="printA5()">🖨️ طباعة A5</button>
+                <button class="btn theme-toggle" onclick="toggleTheme()">الوضع المظلم/الفاتح</button>
+            </div>
+        </header>
+
+        <div class="site-bio">
+            مرجع سريع ومنظم لأهم الروشتات والاختصارات الطبية (الجرعات، مواعيد الاستخدام، والأصناف) لتسهيل القراءة وسرعة الاسترجاع. | إعداد وتطوير: <span>مينا نزيه</span>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن اختصار، معنى عربي/إنجليزي، أو أصل لاتيني..." onkeyup="searchTable()">
+        </div>
+
+        <div class="table-container">
+            <table id="abbrTable">
+                <thead>
+                    <tr>
+                        <th>الاختصار</th>
+                        <th>المعنى بالعربية</th>
+                        <th>Meaning (English)</th>
+                        <th>أصل الكلمة (Latin)</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    </tbody>
+            </table>
+            <div id="noResults" class="no-results">عذراً، لا توجد نتائج مطابقة لبحثك.</div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الاختصارات مع الإيموجيز والمعنى الإنجليزي
+        const data = [
+            { abbr: "a.c.", ar: "🍽️ قبل الوجبات", en: "Before meals", latin: "ante cibum" },
+            { abbr: "ASA", ar: "💊 اسبرين", en: "Aspirin", latin: "-" },
+            { abbr: "ACC (200/600)", ar: "🫧 أسيتيل سيستين", en: "Acetylcysteine", latin: "-" },
+            { abbr: "a.d., ad, AD", ar: "👂 الأذن اليمنى", en: "Right ear", latin: "auris dextra" },
+            { abbr: "a.m., am, AM", ar: "🌅 صباحاً", en: "Morning", latin: "ante meridiem" },
+            { abbr: "nocte", ar: "🌙 كل مساء", en: "Every night", latin: "Omne Nocte" },
+            { abbr: "a.s., as, AS", ar: "👂 الأذن اليسرى", en: "Left ear", latin: "auris sinistra" },
+            { abbr: "a.u., au, AU", ar: "👥 الأذنين معاً", en: "Both ears together", latin: "aures unitas" },
+            { abbr: "b.d.s, bds, BDS", ar: "🔁 مرتين في اليوم", en: "2 times a day", latin: "bis die sumendum" },
+            { abbr: "b.i.d., bid, bd", ar: "🔁 مرتين يومياً", en: "Twice a day", latin: "bis in die" },
+            { abbr: "BBF", ar: "🍳 قبل الافطار", en: "Before Breakfast", latin: "-" },
+            { abbr: "BD", ar: "🍽️ قبل الوجبة الرئيسية", en: "Before Dinner", latin: "-" },
+            { abbr: "BP", ar: "❤️ ضغط الدم", en: "Blood Pressure", latin: "Blood Pressure" },
+            { abbr: "BT", ar: "🛌 وقت النوم", en: "Bed Time", latin: "-" },
+            { abbr: "C", ar: "➕ مع", en: "With", latin: "-" },
+            { abbr: "c/o", ar: "🗣️ شكوى من", en: "Complains of", latin: "complaint of" },
+            { abbr: "G or Gm", ar: "⚖️ جرامات", en: "Grams", latin: "-" },
+            { abbr: "gtt., gtt", ar: "💧 نقط", en: "Drop(s)", latin: "gutta(e)" },
+            { abbr: "h., h", ar: "⏰ ساعة", en: "Hour", latin: "hora" },
+            { abbr: "HR", ar: "💓 معدل ضربات القلب", en: "Heart Rate", latin: "Heart Rate" },
+            { abbr: "h.s., hs", ar: "🛌 وقت النوم / نصف القوة", en: "At bedtime / half strength", latin: "hora somni" },
+            { abbr: "Hx", ar: "📋 تاريخ الحالة", en: "History", latin: "History" },
+            { abbr: "ii", ar: "💊💊 قرصين", en: "Two tablets", latin: "duos doses" },
+            { abbr: "iii", ar: "💊💊💊 ثلاث أقراص", en: "Three tablets", latin: "trēs doses" },
+            { abbr: "ID", ar: "💉 داخل الجلد", en: "Intradermal", latin: "Intradermal" },
+            { abbr: "IM", ar: "💉 عضل", en: "Intramuscular", latin: "Intramuscular" },
+            { abbr: "IV", ar: "💉 وريدي", en: "Intravenous", latin: "Intravenous" },
+            { abbr: "Ix", ar: "🔍 التشخيص قيد البحث", en: "For investigation", latin: "For investigation" },
+            { abbr: "Mg", ar: "⚖️ ملليجرامات", en: "Milligrams (1/1000 g)", latin: "⅟1000 gram" },
+            { abbr: "Mcg/ug", ar: "⚖️ ميكروجرامات", en: "Micrograms (1/1,000,000 g)", latin: "⅟1000,000" },
+            { abbr: "n.p.o., npo", ar: "🚫 ليس عن طريق الفم", en: "Nothing by mouth", latin: "nil per os" },
+            { abbr: "NS", ar: "🧂 محلول ملح", en: "Normal saline", latin: "Normal saline" },
+            { abbr: "o.d., od, OD", ar: "👁️ مرة يومياً / العين اليمنى", en: "Once a day / Right eye", latin: "omne in die" },
+            { abbr: "O/e", ar: "🩺 عند الفحص", en: "On Examination", latin: "On Examination" },
+            { abbr: "o.s., os, OS", ar: "👁️ العين اليسرى", en: "Left eye", latin: "oculus sinister" },
+            { abbr: "o.u., ou, OU", ar: "👁️👁️ العينين", en: "Both eyes", latin: "oculus uterque" },
+            { abbr: "p.c.", ar: "🍽️ بعد الأكل", en: "After food", latin: "post cibum" },
+            { abbr: "p.m., pm, PM", ar: "🌆 مساءً", en: "Afternoon / Evening", latin: "post meridiem" },
+            { abbr: "p.o., po, PO", ar: "👄 عن طريق الفم", en: "Orally / By mouth", latin: "per os" },
+            { abbr: "p.r., pr, PR", ar: "🔄 عن طريق الشرج", en: "Rectally", latin: "per rectum" },
+            { abbr: "p.r.n., prn", ar: "⚡ عند اللزوم", en: "As needed", latin: "pro re nata" },
+            { abbr: "q.", ar: "🔄 كل...", en: "Every", latin: "quaque" },
+            { abbr: "q.1.d., q1d", ar: "📅 كل يوم", en: "Every day", latin: "quaque die" },
+            { abbr: "q.1.h., q1h", ar: "⏱️ كل ساعة", en: "Every hour", latin: "quaque hora" },
+            { abbr: "q.2.h., q2h", ar: "⏱️ كل ساعتين", en: "Every 2 hours", latin: "quaque secunda hora" },
+            { abbr: "q.4.h., q4h", ar: "⏱️ كل 4 ساعات", en: "Every 4 hours", latin: "quaque quarta hora" },
+            { abbr: "q.6.h., q6h", ar: "⏱️ كل 6 ساعات", en: "Every 6 hours", latin: "quaque sexta hora" },
+            { abbr: "q.8.h., q8h", ar: "⏱️ كل 8 ساعات", en: "Every 8 hours", latin: "quaque octava hora" },
+            { abbr: "q.a.m., qAM", ar: "🌅 كل صباح", en: "Every morning", latin: "quaque ante meridiem" },
+            { abbr: "q.d., qd", ar: "📅 كل يوم", en: "Every day / Daily", latin: "quaque die" },
+            { abbr: "q.h.s., qhs", ar: "🌙 كل مساء عند النوم", en: "Every night at bedtime", latin: "quaque hora somni" },
+            { abbr: "q.d.s, QDS", ar: "🔄 4 مرات يومياً", en: "4 times a day", latin: "quater die sumendum" },
+            { abbr: "q.i.d, qid", ar: "🔄 4 مرات يومياً", en: "4 times a day", latin: "quater in die" },
+            { abbr: "q.h., qh", ar: "⏱️ كل ساعة", en: "Every hour", latin: "quaque hora" },
+            { abbr: "q.o.d., qod", ar: "📅 كل ثاني يوم", en: "Every other day", latin: "quaque altera die" },
+            { abbr: "q.p.s., qPM", ar: "🌆 كل مساء", en: "Every afternoon / evening", latin: "quaque post meridiem" },
+            { abbr: "q.s., qs", ar: "✔️ كمية كافية", en: "A sufficient quantity", latin: "quantum sufficiat" },
+            { abbr: "q.wk / qw", ar: "📅 مرة اسبوعياً", en: "Weekly", latin: "-" },
+            { abbr: "Rx, ℞", ar: "📝 روشتة", en: "Prescription", latin: "recipe" },
+            { abbr: "RL, LR", ar: "🧪 محلول رينجر", en: "Ringer Lactate", latin: "Ringer Lactate" },
+            { abbr: "S", ar: "➖ بدون", en: "Without", latin: "-" },
+            { abbr: "SQ, SC", ar: "💉 تحت الجلد", en: "Subcutaneous", latin: "sub cutaneous" },
+            { abbr: "SS", ar: "➗ نصف", en: "One half", latin: "-" },
+            { abbr: "S/S", ar: "⚠️ علامات وأعراض", en: "Sign and Symptoms", latin: "Sign and Symptoms" },
+            { abbr: "SOS", ar: "⚡ عند اللزوم", en: "If needed", latin: "-" },
+            { abbr: "Sig., S.", ar: "📌 تعليمات", en: "Directions", latin: "signa" },
+            { abbr: "Stat.", ar: "🚨 الآن فوراً", en: "Immediately / Now", latin: "statim" },
+            { abbr: "Sx", ar: "🤒 أعراض", en: "Symptoms", latin: "Symptoms" },
+            { abbr: "t.d.s, TDS", ar: "🔄 ثلاث مرات يومياً", en: "3 times a day", latin: "ter die sumendum" },
+            { abbr: "t.i.d., tid", ar: "🔄 ثلاث مرات يومياً", en: "3 times a day", latin: "ter in die" },
+            { abbr: "TSF", ar: "🥄 ملعقة صغيرة (5 مل)", en: "Teaspoon (5 ml)", latin: "-" },
+            { abbr: "tbsf", ar: "🥄🥄 ملعقة كبيرة (15 مل)", en: "Tablespoonful (15 ml)", latin: "-" },
+            { abbr: "Tw", ar: "📅 مرتين اسبوعياً", en: "Twice a week", latin: "-" },
+            { abbr: "Tx", ar: "💊 علاج", en: "Treatment", latin: "Treatment" },
+            { abbr: "u.d., ud", ar: "📌 حسب التعليمات", en: "As directed", latin: "ut dictum" }
+        ];
+
+        // تعبئة الجدول
+        function renderTable(filteredData) {
+            const tbody = document.getElementById('tableBody');
+            const noResults = document.getElementById('noResults');
+            tbody.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            } else {
+                noResults.style.display = 'none';
+            }
+
+            filteredData.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="abbr-badge">${item.abbr}</span></td>
+                    <td><strong>${item.ar}</strong></td>
+                    <td><span class="eng-text">${item.en}</span></td>
+                    <td class="latin">${item.latin}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // البحث الشامل
+        function searchTable() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filtered = data.filter(item => 
+                item.abbr.toLowerCase().includes(query) || 
+                item.ar.toLowerCase().includes(query) || 
+                item.en.toLowerCase().includes(query) || 
+                item.latin.toLowerCase().includes(query)
+            );
+            renderTable(filtered);
+        }
+
+        // دالة طباعة بحجم A5
+        function printA5() {
+            window.print();
+        }
+
+        // تبديل الوضع المظلم/الفاتح
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // التشغيل الأولي
+        renderTable(data);
+    </script>
+</body>
+</html>
